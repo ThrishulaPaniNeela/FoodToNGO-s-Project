@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Listings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <h2>FoodToNGO</h2>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="donate.html">Donate</a></li>
+      <li><a href="listings.html">Listings</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section>
+  <h2 style="text-align:center;">Available Donations</h2>
+
+  <div id="listingsContainer" class="cards"></div>
+
+  <h3 style="text-align:center;">Map View</h3>
+  <div id="map"></div>
+</section>
+
+<footer>
+  <p>© 2026 FoodToNGO</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="js/script.js"></script>
+
+<script>
+let map = L.map('map').setView([17.385, 78.4867], 10);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+function loadMapMarkers(){
+  let donations = JSON.parse(localStorage.getItem("donations")) || [];
+
+  donations.forEach(d => {
+    if(d.lat && d.lng){
+      L.marker([d.lat, d.lng])
+        .addTo(map)
+        .bindPopup(`<b>${d.foodType}</b><br>${d.address}`);
+    }
+  });
+}
+
+loadMapMarkers();
+</script>
+
+</body>
+</html>

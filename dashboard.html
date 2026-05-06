@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <h2>FoodToNGO - Admin</h2>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="admin-login.html">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section>
+  <h2 style="text-align:center;">All Donations</h2>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Food</th>
+        <th>Quantity</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody id="dashboardTable">
+      <!-- Dynamic data -->
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <p>© 2026 FoodToNGO</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

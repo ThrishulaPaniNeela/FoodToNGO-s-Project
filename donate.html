@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donate Food</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <h2>FoodToNGO</h2>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="donate.html">Donate</a></li>
+      <li><a href="listings.html">Listings</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="form-section">
+  <h2>Donate Food</h2>
+
+  <form id="donationForm">
+    <input type="text" placeholder="Name" id="name" required>
+    <input type="text" placeholder="Phone" id="phone" required>
+    <input type="text" placeholder="Food Type" id="foodType" required>
+    <input type="number" placeholder="Quantity" id="quantity" required>
+
+    <select id="condition">
+      <option value="Fresh">Fresh</option>
+      <option value="Cooked">Cooked</option>
+    </select>
+
+    <input type="time" id="preparedTime" required>
+    <input type="time" id="pickupTime" required>
+    <input type="text" placeholder="Address" id="address" required>
+    <textarea placeholder="Notes" id="notes"></textarea>
+
+    <h3>Select Location</h3>
+    <div id="map"></div>
+
+    <button type="submit" class="btn">Submit Donation</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 FoodToNGO</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="js/script.js"></script>
+
+<script>
+let map = L.map('map').setView([17.385, 78.4867], 10);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+let marker;
+window.lat = null;
+window.lng = null;
+
+map.on('click', function(e){
+  window.lat = e.latlng.lat;
+  window.lng = e.latlng.lng;
+
+  if(marker) map.removeLayer(marker);
+  marker = L.marker([window.lat, window.lng]).addTo(map);
+});
+</script>
+
+</body>
+</html>
