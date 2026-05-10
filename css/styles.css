@@ -1,4 +1,4 @@
-/* ===== RESET ===== */
+
 * {
   margin: 0;
   padding: 0;
@@ -11,7 +11,6 @@ body {
   color: #2c3e50;
 }
 
-/* ===== NAVBAR ===== */
 .navbar {
   background: rgba(46, 204, 113, 0.9);
   backdrop-filter: blur(10px);
@@ -59,7 +58,6 @@ body {
   width: 100%;
 }
 
-/* ===== HERO ===== */
 .hero {
   text-align: center;
   padding: 100px 20px;
@@ -80,7 +78,6 @@ body {
   margin-bottom: 25px;
 }
 
-/* ===== BUTTONS ===== */
 .btn {
   background: linear-gradient(135deg, #e67e22, #d35400);
   color: white;
@@ -106,12 +103,10 @@ body {
   background: #ecf0f1;
 }
 
-/* ===== SECTIONS ===== */
 section {
   padding: 50px 20px;
 }
 
-/* ===== CARDS ===== */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -133,7 +128,6 @@ section {
   transform: translateY(-8px) scale(1.02);
 }
 
-/* ===== FORM ===== */
 .form-section {
   max-width: 650px;
   margin: auto;
@@ -157,7 +151,7 @@ form textarea:focus {
   box-shadow: 0 0 8px rgba(46,204,113,0.3);
 }
 
-/* ===== TABLE ===== */
+
 .table {
   width: 90%;
   margin: 20px auto;
@@ -179,7 +173,6 @@ form textarea:focus {
   border-bottom: 1px solid #eee;
 }
 
-/* ===== BADGES ===== */
 .badge {
   padding: 6px 12px;
   border-radius: 20px;
@@ -192,7 +185,6 @@ form textarea:focus {
 .claimed { background: #f39c12; }
 .delivered { background: #2ecc71; }
 
-/* ===== MAP ===== */
 #map {
   height: 320px;
   border-radius: 12px;
@@ -200,7 +192,6 @@ form textarea:focus {
   overflow: hidden;
 }
 
-/* ===== FOOTER ===== */
 footer {
   text-align: center;
   padding: 20px;
@@ -209,7 +200,6 @@ footer {
   margin-top: 40px;
 }
 
-/* ===== TOAST ===== */
 .toast {
   position: fixed;
   top: 25px;
@@ -229,7 +219,6 @@ footer {
   transform: translateY(0);
 }
 
-/* ===== ABOUT ===== */
 .about {
   max-width: 800px;
   margin: auto;
@@ -237,7 +226,6 @@ footer {
   line-height: 1.8;
 }
 
-/* ===== RESPONSIVE ===== */
 @media(max-width: 768px){
   .nav-links {
     display: none;
